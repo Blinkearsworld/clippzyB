@@ -114,7 +114,7 @@
           <button class="tl-btn sq" id="tl-bigger" type="button" aria-label="Bigger">+</button>
         </div>
         <div class="tl-row">
-          <button class="tl-btn" id="tl-center" type="button">Center logo</button>
+          <button class="tl-btn" id="tl-center" type="button">Reset position</button>
           <button class="tl-btn" id="tl-remove" type="button">Remove logo</button>
         </div>
         <p class="tl-note">Drag the logo on the preview to move it.</p>
@@ -286,7 +286,11 @@
     state.cx = Math.max(Math.min(minX, maxX), Math.min(Math.max(minX, maxX), state.cx));
     state.cy = Math.max(Math.min(minY, maxY), Math.min(Math.max(minY, maxY), state.cy));
   }
-  function center() { state.cx = bounds.cx; state.cy = bounds.cy; }
+  // default spot: exactly centered left-right, slightly above the middle (the patch is wider there)
+  var LIFT = 0.07;
+  function homeX() { return bounds.cx; }
+  function homeY() { return bounds.cy - bounds.h * LIFT; }
+  function center() { state.cx = homeX(); state.cy = homeY(); }
 
   /* ---------- UI: logo ---------- */
   var fileInput = document.getElementById('tl-file'), drop = document.getElementById('tl-drop');
@@ -325,7 +329,9 @@
       URL.revokeObjectURL(url);
       state.logo = c; state.logoName = file.name;
       warn.classList.toggle('show', !hasTransparency(c));
-      state.size = 60; sizeInput.value = 60;
+      // default size: wide logos larger, square / tall logos a bit smaller
+      var ratio = c.width / c.height;
+      state.size = ratio >= 1.5 ? 60 : ratio >= 1 ? 48 : 38; sizeInput.value = state.size;
       center(); clampPos();
       setLogoControls(true);
       renderLogo(); draw();
@@ -480,10 +486,10 @@
     item('Background color', state.bg.name + '  ' + state.bg.hex, state.bg.hex);
     if (state.logo) {
       var b = logoBox();
-      var offX = Math.round((state.cx - bounds.cx) / bounds.w * 100), offY = Math.round((state.cy - bounds.cy) / bounds.h * 100);
-      var pos = (offX === 0 && offY === 0) ? 'Centered' : ('Horizontal ' + (offX > 0 ? '+' : '') + offX + '%,  Vertical ' + (offY > 0 ? '+' : '') + offY + '%');
+      var offX = Math.round((state.cx - homeX()) / bounds.w * 100), offY = Math.round((homeY() - state.cy) / bounds.h * 100);
+      var pos = (offX === 0 && offY === 0) ? 'Standard position' : ('Moved ' + [offX ? (Math.abs(offX) + '% ' + (offX > 0 ? 'right' : 'left')) : '', offY ? (Math.abs(offY) + '% ' + (offY > 0 ? 'up' : 'down')) : ''].filter(Boolean).join(', '));
       item('Logo width', Math.round(b.w / bounds.w * 100) + '% of the background', null);
-      item('Logo position (from center)', pos, null);
+      item('Logo position', pos, null);
     } else {
       item('Logo', 'No logo uploaded', null);
     }
