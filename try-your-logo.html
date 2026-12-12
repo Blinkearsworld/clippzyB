@@ -88,8 +88,24 @@
   .tl-download:hover { filter:brightness(.95); }
   .tl-privacy { display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--muted); font-weight:300; line-height:1.45; }
   @media (max-width: 860px) {
-    .tl-main { grid-template-columns:1fr; gap:20px; padding-top:16px; }
-    .tl-stage { position:static; }
+    .tl-hero { padding:18px 16px 14px; }
+    .tl-hero h1 { font-size:26px; margin-bottom:6px; }
+    .tl-hero p { font-size:14px; }
+    .tl-kicker { margin-bottom:6px; font-size:13px; }
+    .tl-main { grid-template-columns:1fr; gap:12px; padding:0 14px 40px; }
+    /* the preview stays on screen while the controls scroll under it */
+    .tl-stage { position:sticky; top:73px; z-index:5; background:#fff; padding:8px 0 6px; margin:0 -14px; box-shadow:0 6px 8px -6px rgba(0,0,0,.15); }
+    .tl-canvas-wrap { max-width:none; }
+    #tl-canvas { width:auto; height:36vh; max-height:340px; max-width:100%; margin:0 auto; }
+    .tl-stage-hint { font-size:12px; margin-top:2px; }
+    .tl-panel { gap:12px; }
+    .tl-card { padding:14px; border-radius:16px; }
+    .tl-card h2 { font-size:16px; margin-bottom:10px; }
+    .tl-drop { padding:12px; }
+    .tl-sw { width:34px; height:34px; }
+    .tl-swatches { gap:8px; }
+    .tl-code-row { margin-top:10px; }
+    .tl-picked { margin-top:6px; font-size:13px; }
   }
 </style>
 </head>
@@ -187,11 +203,7 @@
     { name: 'White',          hex: '#F2F2F2' },
     { name: 'Red',            hex: '#D62828' },
     { name: 'Royal Blue',     hex: '#1E4FD8' },
-    { name: 'Navy',           hex: '#1B2A4A' },
-    { name: 'Green',          hex: '#1F8A3B' },
-    { name: 'Yellow',         hex: '#F7C600' },
-    { name: 'Pink',           hex: '#F06BA8' },
-    { name: 'Grey',           hex: '#8A8D91' }
+    { name: 'Green',          hex: '#1F8A3B' }
   ];
   /* ---------- Background palette: edit names / codes here ---------- */
   var BG_COLORS = [
@@ -200,11 +212,7 @@
     { name: 'Cream',         hex: '#F3E9D2' },
     { name: 'Light Grey',    hex: '#D9DADC' },
     { name: 'Black',         hex: '#1A1A1A' },
-    { name: 'Red',           hex: '#D62828' },
-    { name: 'Royal Blue',    hex: '#1E4FD8' },
-    { name: 'Navy',          hex: '#1B2A4A' },
-    { name: 'Green',         hex: '#1F8A3B' },
-    { name: 'Yellow',        hex: '#F7C600' }
+    { name: 'Navy',          hex: '#1B2A4A' }
   ];
 
   var W = 629, H = 629;
